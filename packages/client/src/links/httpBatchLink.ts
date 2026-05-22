@@ -49,7 +49,7 @@ export function httpBatchLink<TRouter extends AnyRouter>(
             signal: null,
           });
 
-          return url.length <= maxURLLength;
+          return url.length < maxURLLength; // BUG: should be <=
         },
         async fetch(batchOps) {
           const path = batchOps.map((op) => op.path).join(',');

@@ -1,3 +1,5 @@
+// TODO: retryLink — automatic retry on network failure (not yet implemented)
+
 import { observable } from '@trpc/server/observable';
 import type {
   AnyClientTypes,

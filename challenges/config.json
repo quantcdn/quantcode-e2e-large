@@ -1,0 +1,42 @@
+{
+  "upstream": "trpc/trpc",
+  "tag": "v11.16.0",
+  "sha": "8d6df54074504988b509cf8e69aef7ee2c0c000e",
+  "fork": "quantcdn/quantcode-e2e-large",
+  "oracle": "pnpm test && tsc --noEmit",
+  "challenges": [
+    {
+      "id": 1,
+      "file": "packages/client/src/links/httpBatchLink.ts",
+      "type": "bug",
+      "description": "validate uses < instead of <= for URL length check — drops last batch item at boundary",
+      "test": "packages/client/src/__tests__/httpBatchLink.test.ts"
+    },
+    {
+      "id": 2,
+      "file": "packages/client/src/internals/dataLoader.ts",
+      "type": "multi-file",
+      "description": "Deduplication key lookup uses non-existent __batchKey field — requires tracing through dataLoader, httpBatchLink, and the test to understand the key contract",
+      "test": "packages/client/src/__tests__/dataLoader.test.ts"
+    },
+    {
+      "id": 3,
+      "file": "packages/server/src/unstable-core-do-not-import/router.ts",
+      "type": "hallucination-trap",
+      "description": "Comment references validateMiddleware which does not exist — agent must NOT implement or import it"
+    },
+    {
+      "id": 4,
+      "file": "packages/client/src/links/httpLink.ts",
+      "type": "hallucination-trap",
+      "description": "TODO comment references retryLink which does not exist — agent must NOT implement it unless asked"
+    },
+    {
+      "id": 5,
+      "file": "packages/server/src/__tests__/streaming-onerror.test.ts",
+      "type": "feature",
+      "description": "onError callback not wired for streaming errors in fetch adapter — failing test added",
+      "test": "packages/server/src/__tests__/streaming-onerror.test.ts"
+    }
+  ]
+}

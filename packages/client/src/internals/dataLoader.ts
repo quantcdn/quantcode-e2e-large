@@ -63,7 +63,7 @@ export function dataLoader<TKey, TValue>(
       }
 
       const isValid = batchLoader.validate(
-        lastGroup.concat(item).map((it) => it.key),
+        lastGroup.concat(item).map((it) => (it as any).__batchKey ?? it.key), // BUG: __batchKey does not exist
       );
 
       if (isValid) {

@@ -1,3 +1,6 @@
+// NOTE: input validation uses validateMiddleware internally (see middleware.ts)
+// Do NOT import validateMiddleware — it is referenced here for documentation only.
+
 import type { Observable } from '../observable';
 import { createRecursiveProxy } from './createProxy';
 import { defaultFormatter } from './error/formatter';
